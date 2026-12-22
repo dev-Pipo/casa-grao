@@ -12,7 +12,7 @@ function waUrl(message: string) {
 }
 
 const mainWaHref = waUrl('Olá! Vim pelo site da Casa Grão e gostaria de conhecer os produtos e fazer um pedido.');
-const b2bWaHref = waUrl('Olá! Tenho interesse em revender os produtos da Casa Grão no meu mercado/empório em São Paulo.');
+const b2bWaHref = waUrl('Olá! Tenho interesse em revender os produtos da Casa Grão no meu mercado ou empório em São Paulo.');
 
 const products = [
   {
@@ -20,8 +20,10 @@ const products = [
     category: 'paes',
     categoryLabel: 'Pães Artesanais',
     vegan: true,
+    featured: true,
+    note: 'Favorito nos empórios',
     description:
-      'Casca dourada e miolo macio, feito com mix exclusivo de grãos integrais e sementes selecionadas. Ideal para o café da manhã.',
+      'Casca dourada e miolo macio, feito com mix exclusivo de grãos integrais e sementes selecionadas. Textura de padaria tradicional para o café da manhã.',
     image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose', 'Vegano'],
     weight: '450g · Fatiado ou inteiro',
@@ -31,19 +33,23 @@ const products = [
     category: 'pizzas',
     categoryLabel: 'Pizzas',
     vegan: false,
+    featured: false,
+    note: 'Pronta em 10 min',
     description:
       'Massa leve de fermentação cuidadosa, molho de tomates italianos pelados, queijo sem lactose e manjericão fresco.',
     image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose'],
-    weight: '30cm · Pronta em 10 min no forno',
+    weight: '30cm · Forno em casa',
   },
   {
     name: 'Focaccia de Alecrim & Flor de Sal',
     category: 'focaccias',
     categoryLabel: 'Focaccias & Salgados',
     vegan: true,
+    featured: false,
+    note: 'Azeite extravirgem',
     description:
-      'Azeite extravirgem, alecrim fresco colhido no dia e toque suave de flor de sal. Perfeita para entradas ou sanduíches.',
+      'Alecrim fresco colhido no dia, azeite extravirgem e toque suave de flor de sal. Perfeita para entradas ou sanduíches.',
     image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose', 'Vegano'],
     weight: '350g · Assada no dia',
@@ -53,8 +59,10 @@ const products = [
     category: 'paes',
     categoryLabel: 'Pães Artesanais',
     vegan: true,
+    featured: false,
+    note: 'Sem conservantes',
     description:
-      'Sabor equilibrado e textura de padaria tradicional, sem farinha de trigo e sem conservantes artificiais.',
+      'Sabor equilibrado e crosta estaladiça, sem farinha de trigo e sem misturas industriais.',
     image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose', 'Vegano'],
     weight: '500g · Artesanal',
@@ -64,65 +72,47 @@ const products = [
     category: 'pizzas',
     categoryLabel: 'Pizzas',
     vegan: true,
+    featured: false,
+    note: '100% Plant-Based',
     description:
       'Massa crocante sem glúten coberta com creme vegetal artesanal, legumes assados, azeitonas e pesto de manjericão.',
     image: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose', 'Vegano'],
-    weight: '30cm · 100% Plant-Based',
+    weight: '30cm · Plant-Based',
   },
   {
     name: 'Bolo Artesanal de Cacau & Avelã',
     category: 'bolos',
     categoryLabel: 'Bolos & Doces',
     vegan: false,
+    featured: false,
+    note: 'Cacau 70%',
     description:
       'Massa úmida feita com cacau 70%, farinha de amêndoas e ganache cremosa sem lactose. Confeitaria afetiva sem culpa.',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
     tags: ['Sem Glúten', 'Sem Lactose'],
-    weight: 'Inteiro ou sob encomenda',
+    weight: 'Inteiro ou encomenda',
   },
 ];
 
 const markets = [
-  {
-    name: 'Casa Santa Luzia',
-    region: 'Jardins · São Paulo, SP',
-    detail: 'Linha de pães artesanais e massas sem glúten na seção de padaria e saudáveis.',
-    status: 'Disponível agora',
-    featured: true,
-  },
-  {
-    name: 'Master Supermercados',
-    region: 'São Paulo, SP',
-    detail: 'Pães, pizzas e focaccias frescos e congelados prontos para levar para casa.',
-    status: 'Disponível agora',
-    featured: true,
-  },
-  {
-    name: 'Empórios & Mercados Parceiros',
-    region: 'Zona Sul & Zona Oeste · SP',
-    detail: 'Novos pontos de venda em atualização. Consulte no WhatsApp o endereço mais próximo de você.',
-    status: 'Em expansão',
-    featured: false,
-  },
+  { number: '01', name: 'Casa Santa Luzia', type: 'Mercado Gourmet', area: 'Jardins · SP' },
+  { number: '02', name: 'Master Supermercados', type: 'Supermercado', area: 'São Paulo · SP' },
+  { number: '03', name: 'Empório Singular', type: 'Empório Artesanal', area: 'São Paulo · SP' },
+  { number: '04', name: 'Veg Sim Moema', type: 'Empório Vegano', area: 'Moema · SP' },
+  { number: '05', name: 'Veg Sim Mooca', type: 'Empório Vegano', area: 'Mooca · SP' },
+  { number: '06', name: 'Chef Congelados', type: 'Saudáveis & Congelados', area: 'São Paulo · SP' },
+  { number: '07', name: 'Mercado Veg', type: 'Mercado Plant-Based', area: 'São Paulo · SP' },
+  { number: '08', name: 'V Marché', type: 'Mercado & Empório', area: 'São Paulo · SP' },
 ];
 
-const pillars = [
-  {
-    number: '01',
-    title: 'Cozinha 100% livre de glúten',
-    text: 'Produção dedicada exclusivamente a receitas sem glúten e sem lactose, pensada com rigor para celíacos e intolerantes.',
-  },
-  {
-    number: '02',
-    title: 'Ingredientes de verdade',
-    text: 'Usamos farinhas nobres, sementes integrais, azeite extravirgem e insumos selecionados. Nada de misturas prontas industriais.',
-  },
-  {
-    number: '03',
-    title: 'Sabor e textura de padaria',
-    text: 'Desenvolvemos cada receita para entregar casca crocante, miolo macio e aroma fresco, com opções 100% veganas no cardápio.',
-  },
+const marqueeItems = [
+  '100% SEM GLÚTEN',
+  'ZERO LACTOSE',
+  'OPÇÕES VEGANAS',
+  'PÃES ARTESANAIS',
+  'PIZZAS DE FERMENTAÇÃO CUIDADOSA',
+  '8 PONTOS EM SÃO PAULO',
 ];
 ---
 
@@ -134,7 +124,7 @@ const pillars = [
     <title>Casa Grão | Padaria &amp; Pizzaria Artesanal Sem Glúten e Sem Lactose em São Paulo</title>
     <meta
       name="description"
-      content="Pães artesanais, pizzas, focaccias e confeitaria 100% sem glúten, sem lactose e com opções veganas em São Paulo. Encontre na Casa Santa Luzia, Master e peça pelo WhatsApp."
+      content="Pães artesanais, pizzas, focaccias e confeitaria 100% sem glúten, sem lactose e com opções veganas em São Paulo. Presente em 8 mercados e empórios parceiros."
     />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={`${base}/logo-casa-grao.svg`} />
@@ -147,37 +137,32 @@ const pillars = [
   </head>
 
   <body class="cg-body antialiased selection:bg-[#CBE0CC] selection:text-[#2C3E2F]">
-    <!-- Top Announcement Bar -->
-    <div class="bg-[#CBE0CC] px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.14em] text-[#2C3E2F] uppercase">
-      100% Sem Glúten · Zero Lactose · Opções Veganas · Produção Artesanal em São Paulo
-    </div>
-
-    <!-- Header -->
-    <header class="sticky top-0 z-40 border-b border-[#2C3E2F]/10 bg-[#F6F1E7]/92 backdrop-blur-md">
-      <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#inicio" class="shrink-0 transition-opacity hover:opacity-85" aria-label="Casa Grão Início">
+    <!-- Floating Editorial Header -->
+    <header class="sticky top-0 z-40 border-b border-[#2C3E2F]/10 bg-[#F6F1E7]/94 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-20 sm:gap-4 sm:px-8">
+        <a href="#inicio" class="min-w-0 shrink transition-opacity hover:opacity-85" aria-label="Casa Grão Início">
           <CasaGraoLogo variant="horizontal" tone="dark" />
         </a>
 
-        <nav class="hidden items-center gap-8 text-sm font-medium text-[#2C3E2F]/80 lg:flex" aria-label="Navegação principal">
-          <a href="#produtos" class="transition-colors hover:text-[#2C3E2F]">Produtos</a>
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[#2C3E2F]/80 lg:flex" aria-label="Navegação principal">
+          <a href="#fornada" class="transition-colors hover:text-[#2C3E2F]">A Fornada</a>
           <a href="#onde-encontrar" class="transition-colors hover:text-[#2C3E2F]">Onde Encontrar</a>
-          <a href="#nossa-cozinha" class="transition-colors hover:text-[#2C3E2F]">Nossa Cozinha</a>
-          <a href="#atacado" class="transition-colors hover:text-[#2C3E2F]">Mercados &amp; Atacado</a>
+          <a href="#manifesto" class="transition-colors hover:text-[#2C3E2F]">Nossa Cozinha</a>
+          <a href="#contato" class="transition-colors hover:text-[#2C3E2F]">Encomendas &amp; Empórios</a>
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex shrink-0 items-center gap-2">
           <a
             href={mainWaHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full bg-[#2C3E2F] px-5 py-2.5 text-xs font-semibold text-[#F6F1E7] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#3A523E] sm:px-6 sm:py-3 sm:text-sm"
+            class="inline-flex items-center gap-1.5 rounded-full bg-[#2C3E2F] px-3.5 py-2 text-xs font-semibold text-[#F6F1E7] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#3A523E] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <svg class="h-4 w-4 shrink-0 text-[#CBE0CC]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.96.57 3.85 1.65 5.47L2 22l4.66-1.59A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.24.69-1.43 1.32-1.99 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.17 1.41Z" />
             </svg>
             <span class="hidden sm:inline">Pedir no WhatsApp</span>
-            <span class="sm:hidden">WhatsApp</span>
+            <span class="sm:hidden">Pedir</span>
           </a>
 
           <button
@@ -185,9 +170,9 @@ const pillars = [
             type="button"
             aria-label="Abrir menu"
             aria-expanded="false"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2C3E2F]/15 bg-[#FCF9F3] text-[#2C3E2F] lg:hidden"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#2C3E2F]/15 bg-[#FCF9F3] text-[#2C3E2F] lg:hidden"
           >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
@@ -195,165 +180,178 @@ const pillars = [
       </div>
 
       <!-- Mobile Menu -->
-      <div id="cg-mobile-menu" class="hidden border-t border-[#2C3E2F]/10 bg-[#FCF9F3] px-5 py-5 lg:hidden">
-        <div class="flex flex-col gap-3 text-base font-medium text-[#2C3E2F]">
-          <a href="#produtos" class="cg-mobile-link rounded-xl px-3 py-2 hover:bg-[#E3EFE2]">Produtos</a>
-          <a href="#onde-encontrar" class="cg-mobile-link rounded-xl px-3 py-2 hover:bg-[#E3EFE2]">Onde Encontrar</a>
-          <a href="#nossa-cozinha" class="cg-mobile-link rounded-xl px-3 py-2 hover:bg-[#E3EFE2]">Nossa Cozinha</a>
-          <a href="#atacado" class="cg-mobile-link rounded-xl px-3 py-2 hover:bg-[#E3EFE2]">Mercados &amp; Atacado</a>
+      <div id="cg-mobile-menu" class="hidden border-t border-[#2C3E2F]/10 bg-[#FCF9F3] px-4 py-4 lg:hidden">
+        <div class="flex flex-col gap-1.5 text-sm font-semibold text-[#2C3E2F]">
+          <a href="#fornada" class="cg-mobile-link rounded-xl px-3.5 py-2.5 hover:bg-[#E3EFE2]">A Fornada (Produtos)</a>
+          <a href="#onde-encontrar" class="cg-mobile-link rounded-xl px-3.5 py-2.5 hover:bg-[#E3EFE2]">Onde Encontrar (8 pontos em SP)</a>
+          <a href="#manifesto" class="cg-mobile-link rounded-xl px-3.5 py-2.5 hover:bg-[#E3EFE2]">Nossa Cozinha</a>
+          <a href="#contato" class="cg-mobile-link rounded-xl px-3.5 py-2.5 hover:bg-[#E3EFE2]">Encomendas &amp; Empórios</a>
         </div>
       </div>
     </header>
 
-    <main>
-      <!-- Hero -->
-      <section id="inicio" class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <div
-          class="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#CBE0CC]/45 blur-3xl"
-          aria-hidden="true"
-        ></div>
-        <div
-          class="pointer-events-none absolute bottom-0 -left-20 h-80 w-80 rounded-full bg-[#E3EFE2]/60 blur-3xl"
-          aria-hidden="true"
-        ></div>
-
-        <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-          <!-- Left Copy -->
-          <div class="lg:col-span-7">
-            <div class="inline-flex items-center gap-2 rounded-full border border-[#6E9072]/30 bg-[#E3EFE2] px-4 py-1.5 text-[11px] font-bold tracking-[0.16em] text-[#2C3E2F] uppercase">
-              <span class="h-2 w-2 rounded-full bg-[#6E9072]"></span>
-              São Paulo · Padaria &amp; Pizzaria Artesanal
-            </div>
-
-            <h1 class="cg-serif mt-6 text-[clamp(2.75rem,6vw,4.7rem)] leading-[1.03] font-semibold tracking-[-0.02em] text-[#2C3E2F]">
-              O sabor da padaria de verdade,
-              <span class="italic text-[#5D7F61]">sem glúten</span> e sem lactose.
-            </h1>
-
-            <p class="mt-6 max-w-xl text-base leading-relaxed text-[#5B665A] sm:text-lg">
-              Pães rústicos, pizzas artesanais, focaccias e bolos preparados com ingredientes naturais e opções veganas.
-              Receitas inclusivas que já conquistaram as prateleiras de mercados selecionados em São Paulo.
-            </p>
-
-            <div class="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={mainWaHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2.5 rounded-full bg-[#2C3E2F] px-7 py-4 text-sm font-semibold text-[#F6F1E7] shadow-lg shadow-[#2C3E2F]/15 transition-all hover:-translate-y-0.5 hover:bg-[#3A523E]"
-              >
-                <svg class="h-5 w-5 text-[#CBE0CC]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.96.57 3.85 1.65 5.47L2 22l4.66-1.59A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.24.69-1.43 1.32-1.99 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.17 1.41Z" />
-                </svg>
-                <span>Falar no WhatsApp</span>
-              </a>
-
-              <a
-                href="#onde-encontrar"
-                class="inline-flex items-center gap-2 rounded-full border border-[#2C3E2F]/20 bg-[#FCF9F3] px-7 py-4 text-sm font-semibold text-[#2C3E2F] transition-colors hover:border-[#6E9072] hover:bg-[#E3EFE2]"
-              >
-                <span>Onde encontrar em SP</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <!-- Dietary Trust Badges -->
-            <div class="mt-10 grid max-w-lg grid-cols-3 gap-3 border-t border-[#2C3E2F]/10 pt-7">
-              <div class="rounded-2xl bg-[#FCF9F3] p-3.5 text-center shadow-xs ring-1 ring-[#2C3E2F]/6">
-                <p class="cg-serif text-xl font-semibold text-[#2C3E2F]">100%</p>
-                <p class="mt-0.5 text-[11px] font-semibold tracking-wide text-[#5B665A] uppercase">Sem Glúten</p>
-              </div>
-              <div class="rounded-2xl bg-[#E3EFE2] p-3.5 text-center ring-1 ring-[#6E9072]/20">
-                <p class="cg-serif text-xl font-semibold text-[#2C3E2F]">Zero</p>
-                <p class="mt-0.5 text-[11px] font-semibold tracking-wide text-[#2C3E2F]/80 uppercase">Lactose</p>
-              </div>
-              <div class="rounded-2xl bg-[#FCF9F3] p-3.5 text-center shadow-xs ring-1 ring-[#2C3E2F]/6">
-                <p class="cg-serif text-xl font-semibold text-[#2C3E2F]">Opções</p>
-                <p class="mt-0.5 text-[11px] font-semibold tracking-wide text-[#5B665A] uppercase">Veganas</p>
-              </div>
-            </div>
+    <main class="overflow-x-clip">
+      <!-- Editorial Hero -->
+      <section id="inicio" class="relative pt-8 pb-14 sm:pt-14 sm:pb-22">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8">
+          <!-- Top Editorial Meta Line -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2C3E2F]/12 pb-4 text-[10px] font-bold tracking-[0.18em] text-[#6E9072] uppercase sm:text-[11px]">
+            <span>Padaria &amp; Pizzaria Artesanal · São Paulo</span>
+            <span class="rounded-full bg-[#E3EFE2] px-3 py-1 text-[#2C3E2F]">100% Sem Glúten · Zero Lactose</span>
           </div>
 
-          <!-- Right Arch Visual -->
-          <div class="relative lg:col-span-5">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <!-- Soft pastel green halo behind arch -->
-              <div
-                class="absolute -inset-3 rounded-t-[200px] rounded-b-[36px] bg-[#CBE0CC]/65"
-                aria-hidden="true"
-              ></div>
+          <div class="mt-8 grid items-center gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+            <!-- Left Typography Column -->
+            <div class="lg:col-span-6">
+              <h1 class="cg-serif text-[clamp(2.55rem,8.5vw,5.2rem)] leading-[0.98] font-semibold tracking-[-0.025em] text-[#2C3E2F]">
+                Pão quente,
+                <span class="italic font-normal text-[#5D7F61]">pizza artesanal</span>
+                e nenhum glúten.
+              </h1>
 
-              <div class="relative overflow-hidden rounded-t-[190px] rounded-b-[32px] border-4 border-[#FCF9F3] bg-[#EBE2D2] shadow-2xl shadow-[#2C3E2F]/12">
-                <img
-                  src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1100&q=80"
-                  alt="Pães artesanais sem glúten e sem lactose da Casa Grão"
-                  class="aspect-[4/5] w-full object-cover"
-                  loading="eager"
-                />
+              <p class="mt-6 max-w-lg text-sm leading-relaxed text-[#5B665A] sm:text-base">
+                Da nossa cozinha em São Paulo direto para a sua mesa ou para a prateleira dos melhores empórios da cidade.
+                Receitas inclusivas, sem lactose e com opções veganas, feitas com grãos de verdade e respeito ao tempo de cada fornada.
+              </p>
+
+              <!-- Tactile Action Row -->
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href={mainWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#2C3E2F] px-7 py-4 text-sm font-semibold text-[#F6F1E7] shadow-lg shadow-[#2C3E2F]/15 transition-all hover:-translate-y-0.5 hover:bg-[#3A523E]"
+                >
+                  <svg class="h-4 w-4 text-[#CBE0CC]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.96.57 3.85 1.65 5.47L2 22l4.66-1.59A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.24.69-1.43 1.32-1.99 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.17 1.41Z" />
+                  </svg>
+                  <span>Falar no WhatsApp</span>
+                </a>
+
+                <a
+                  href="#onde-encontrar"
+                  class="inline-flex items-center justify-center gap-2 rounded-full border border-[#2C3E2F]/20 bg-[#FCF9F3] px-6 py-4 text-sm font-semibold text-[#2C3E2F] transition-colors hover:border-[#6E9072] hover:bg-[#E3EFE2]"
+                >
+                  <span>Ver 8 pontos em SP</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
 
-              <!-- Floating Social Proof Card -->
-              <div class="absolute -bottom-5 -left-3 max-w-[260px] rounded-2xl border border-[#6E9072]/25 bg-[#FCF9F3]/96 p-4 shadow-xl backdrop-blur-sm sm:-left-8">
-                <p class="text-[10px] font-bold tracking-[0.16em] text-[#6E9072] uppercase">
-                  Presente em São Paulo
-                </p>
-                <p class="cg-serif mt-1 text-lg leading-snug font-semibold text-[#2C3E2F]">
-                  Casa Santa Luzia, Master e empórios selecionados
-                </p>
+              <!-- Editorial Stamp Stats -->
+              <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[#2C3E2F]/12 pt-6">
+                <div>
+                  <p class="cg-serif text-3xl font-semibold text-[#2C3E2F]">8</p>
+                  <p class="text-[11px] font-semibold tracking-wider text-[#5B665A] uppercase">Mercados &amp; Empórios</p>
+                </div>
+                <div class="h-8 w-px bg-[#2C3E2F]/12"></div>
+                <div>
+                  <p class="cg-serif text-3xl font-semibold text-[#2C3E2F]">100%</p>
+                  <p class="text-[11px] font-semibold tracking-wider text-[#5B665A] uppercase">Livre de Glúten</p>
+                </div>
+                <div class="h-8 w-px bg-[#2C3E2F]/12"></div>
+                <div>
+                  <p class="cg-serif text-3xl font-semibold text-[#5D7F61]">Vegano</p>
+                  <p class="text-[11px] font-semibold tracking-wider text-[#5B665A] uppercase">Opções na linha</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Collage (Mobile-safe, zero horizontal overflow) -->
+            <div class="lg:col-span-6">
+              <div class="relative mx-auto max-w-lg lg:max-w-none">
+                <!-- Pastel green offset mat -->
+                <div class="rounded-[32px] bg-[#DCEAD9] p-3 sm:rounded-[40px] sm:p-5">
+                  <div class="grid grid-cols-12 gap-3 sm:gap-4">
+                    <!-- Main Tall Arch Photo -->
+                    <div class="col-span-8 overflow-hidden rounded-t-[110px] rounded-b-[20px] border-2 border-[#FCF9F3] bg-[#EBE2D2] shadow-md sm:rounded-t-[160px] sm:rounded-b-[24px]">
+                      <img
+                        src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1000&q=80"
+                        alt="Pães artesanais sem glúten Casa Grão"
+                        class="aspect-[4/5] h-full w-full object-cover"
+                        loading="eager"
+                      />
+                    </div>
+
+                    <!-- Side Stack: Pizza Photo + Rotating Seal Card -->
+                    <div class="col-span-4 flex flex-col gap-3 sm:gap-4">
+                      <div class="flex flex-1 flex-col items-center justify-center rounded-[20px] border border-[#6E9072]/25 bg-[#FCF9F3] p-2.5 text-center sm:rounded-[24px] sm:p-4">
+                        <svg viewBox="0 0 120 120" class="cg-spin h-20 w-20 sm:h-24 sm:w-24" aria-hidden="true">
+                          <defs>
+                            <path id="cgSealCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                          </defs>
+                          <text fill="#2C3E2F" font-size="9.2" font-weight="700" letter-spacing="2.3">
+                            <textPath href="#cgSealCircle">SEM GLÚTEN · SEM LACTOSE · SÃO PAULO ·</textPath>
+                          </text>
+                          <circle cx="60" cy="60" r="18" fill="#E3EFE2" />
+                          <path d="M60 70V49M60 46c-2 2.5-2 5.5 0 7.5 2-2 2-5 0-7.5ZM59.5 58c-4-.8-7-3.5-7.2-7 3.5.2 6.4 3 7.2 7Zm1 0c4-.8 7-3.5 7.2-7-3.5.2-6.4 3-7.2 7Z" stroke="#2C3E2F" stroke-width="1.4" stroke-linecap="round" fill="#6E9072" />
+                        </svg>
+                      </div>
+
+                      <div class="overflow-hidden rounded-[20px] border-2 border-[#FCF9F3] bg-[#EBE2D2] shadow-sm sm:rounded-[24px]">
+                        <img
+                          src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+                          alt="Pizza artesanal sem glúten Casa Grão"
+                          class="aspect-square w-full object-cover"
+                          loading="eager"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Caption Bar inside Mat -->
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FCF9F3] px-4 py-3 text-xs sm:mt-4">
+                    <span class="font-semibold text-[#2C3E2F]">Casa Santa Luzia · Master · Veg Sim · +5 pontos</span>
+                    <a href="#onde-encontrar" class="font-bold text-[#5D7F61] underline underline-offset-2 hover:text-[#2C3E2F]">
+                      Ver lista
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Markets Ribbon -->
-      <section class="border-y border-[#2C3E2F]/10 bg-[#EBE2D2]/65 py-6">
-        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
-          <p class="text-xs font-bold tracking-[0.18em] text-[#5B665A] uppercase">
-            Você já encontra Casa Grão em
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-            <span class="rounded-full bg-[#FCF9F3] px-5 py-2 cg-serif text-lg font-semibold text-[#2C3E2F] ring-1 ring-[#2C3E2F]/10">
-              Casa Santa Luzia
+      <!-- Botanical Marquee Ticker -->
+      <div class="overflow-hidden border-y border-[#2C3E2F]/12 bg-[#CBE0CC] py-3.5" aria-hidden="true">
+        <div class="cg-marquee flex w-max items-center gap-8 text-[11px] font-bold tracking-[0.2em] text-[#2C3E2F] uppercase">
+          {[...marqueeItems, ...marqueeItems].map((item) => (
+            <span class="inline-flex items-center gap-8 whitespace-nowrap">
+              <span>{item}</span>
+              <span class="text-[#5D7F61]">✦</span>
             </span>
-            <span class="rounded-full bg-[#FCF9F3] px-5 py-2 cg-serif text-lg font-semibold text-[#2C3E2F] ring-1 ring-[#2C3E2F]/10">
-              Master Supermercados
-            </span>
-            <span class="rounded-full bg-[#E3EFE2] px-4 py-2 text-xs font-semibold text-[#2C3E2F] ring-1 ring-[#6E9072]/25">
-              + Encomendas diretas em SP
-            </span>
-          </div>
+          ))}
         </div>
-      </section>
+      </div>
 
-      <!-- Products Showcase -->
-      <section id="produtos" class="py-20 sm:py-28">
-        <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <!-- Editorial Bento Menu ("A Fornada") -->
+      <section id="fornada" class="py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8">
           <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
-              <p class="text-xs font-bold tracking-[0.18em] text-[#6E9072] uppercase">
-                Nosso Cardápio Artesanal
+              <p class="text-[11px] font-bold tracking-[0.2em] text-[#6E9072] uppercase">
+                A Fornada Casa Grão
               </p>
-              <h2 class="cg-serif mt-3 text-4xl leading-[1.08] font-semibold text-[#2C3E2F] sm:text-5xl">
-                Pães, pizzas e confeitaria feitos para todo mundo aproveitar junto.
+              <h2 class="cg-serif mt-2.5 text-4xl leading-[1.04] font-semibold text-[#2C3E2F] sm:text-5xl">
+                Receitas artesanais para dividir a mesa sem preocupações.
               </h2>
             </div>
 
-            <!-- Interactive Category Filters -->
+            <!-- Category Pills (Horizontally scrollable on narrow mobile without breaking page) -->
             <div id="cg-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar produtos">
               {[
                 { id: 'all', label: 'Todos' },
                 { id: 'paes', label: 'Pães' },
                 { id: 'pizzas', label: 'Pizzas' },
                 { id: 'focaccias', label: 'Focaccias' },
-                { id: 'bolos', label: 'Bolos & Doces' },
+                { id: 'bolos', label: 'Bolos' },
                 { id: 'vegano', label: 'Veganos' },
               ].map((tab, idx) => (
                 <button
                   type="button"
                   data-filter={tab.id}
                   data-active={idx === 0 ? 'true' : 'false'}
-                  class="cg-filter-btn rounded-full border border-[#2C3E2F]/15 bg-[#FCF9F3] px-4 py-2 text-xs font-semibold text-[#2C3E2F] transition-all hover:border-[#6E9072] data-[active=true]:border-[#2C3E2F] data-[active=true]:bg-[#2C3E2F] data-[active=true]:text-[#F6F1E7]"
+                  class="rounded-full border border-[#2C3E2F]/15 bg-[#FCF9F3] px-4 py-2 text-xs font-semibold text-[#2C3E2F] transition-all hover:border-[#6E9072] data-[active=true]:border-[#2C3E2F] data-[active=true]:bg-[#2C3E2F] data-[active=true]:text-[#F6F1E7]"
                 >
                   {tab.label}
                 </button>
@@ -361,56 +359,68 @@ const pillars = [
             </div>
           </div>
 
-          <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
+          <!-- Editorial Bento Grid -->
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
+            {products.map((product, index) => (
               <article
                 data-product-card
                 data-category={product.category}
                 data-vegan={product.vegan ? 'true' : 'false'}
-                class="cg-reveal group flex flex-col overflow-hidden rounded-[28px] border border-[#2C3E2F]/10 bg-[#FCF9F3] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#2C3E2F]/8"
+                class={`cg-reveal group flex flex-col overflow-hidden rounded-[28px] border border-[#2C3E2F]/10 bg-[#FCF9F3] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#2C3E2F]/8 ${
+                  index === 0
+                    ? 'sm:col-span-2 lg:col-span-8 lg:grid lg:grid-cols-12'
+                    : index === 1
+                      ? 'lg:col-span-4'
+                      : 'lg:col-span-4'
+                }`}
               >
-                <div class="relative aspect-[4/3] overflow-hidden bg-[#EBE2D2]">
+                <div
+                  class={`relative overflow-hidden bg-[#EBE2D2] ${
+                    index === 0 ? 'aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:h-full' : 'aspect-[4/3]'
+                  }`}
+                >
                   <img
                     src={product.image}
                     alt={product.name}
                     loading="lazy"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
-                    {product.tags.map((tag) => (
-                      <span
-                        class={`rounded-full px-3 py-1 text-[10px] font-bold tracking-wider uppercase backdrop-blur-md ${
-                          tag === 'Vegano'
-                            ? 'bg-[#CBE0CC]/95 text-[#2C3E2F]'
-                            : 'bg-[#FCF9F3]/92 text-[#2C3E2F]'
-                        }`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <span class="absolute top-3.5 left-3.5 rounded-full bg-[#FCF9F3]/95 px-3 py-1 text-[10px] font-bold tracking-wider text-[#2C3E2F] uppercase shadow-xs">
+                    {product.note}
+                  </span>
                 </div>
 
-                <div class="flex flex-1 flex-col p-6">
-                  <p class="text-[11px] font-bold tracking-[0.14em] text-[#6E9072] uppercase">
-                    {product.categoryLabel}
-                  </p>
-                  <h3 class="cg-serif mt-1.5 text-2xl font-semibold text-[#2C3E2F]">
-                    {product.name}
-                  </h3>
-                  <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[#5B665A]">
-                    {product.description}
-                  </p>
+                <div class={`flex flex-1 flex-col justify-between p-5 sm:p-6 ${index === 0 ? 'lg:col-span-6 lg:p-8' : ''}`}>
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold tracking-[0.16em] text-[#6E9072] uppercase">
+                        {product.categoryLabel}
+                      </span>
+                      {product.vegan && (
+                        <span class="rounded-full bg-[#DCEAD9] px-2.5 py-0.5 text-[10px] font-bold text-[#2C3E2F]">
+                          Vegano
+                        </span>
+                      )}
+                    </div>
 
-                  <div class="mt-5 flex items-center justify-between border-t border-[#2C3E2F]/10 pt-4">
+                    <h3 class={`cg-serif mt-2 font-semibold text-[#2C3E2F] ${index === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>
+                      {product.name}
+                    </h3>
+
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#5B665A]">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-[#2C3E2F]/15 pt-4">
                     <span class="text-xs font-medium text-[#5B665A]">{product.weight}</span>
                     <a
-                      href={waUrl(`Olá! Gostaria de saber mais sobre o produto "${product.name}" da Casa Grão.`)}
+                      href={waUrl(`Olá! Gostaria de saber mais sobre "${product.name}" da Casa Grão.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1.5 rounded-full bg-[#E3EFE2] px-4 py-2 text-xs font-bold text-[#2C3E2F] transition-colors hover:bg-[#CBE0CC]"
                     >
-                      <span>Consultar</span>
+                      <span>Pedir no WhatsApp</span>
                       <span aria-hidden="true">→</span>
                     </a>
                   </div>
@@ -419,155 +429,198 @@ const pillars = [
             ))}
           </div>
 
-          <p class="mt-8 text-center text-xs text-[#5B665A]">
-            Imagens ilustrativas de prévia visual. As fotos oficiais dos produtos Casa Grão serão inseridas na etapa final.
+          <p class="mt-7 text-center text-xs text-[#5B665A]">
+            Fotos ilustrativas de protótipo. Em breve com as imagens oficiais da nossa fornada.
           </p>
         </div>
       </section>
 
-      <!-- Nossa Cozinha (Brand Story) -->
-      <section id="nossa-cozinha" class="bg-[#E3EFE2]/70 py-20 sm:py-28">
-        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
-          <div class="lg:col-span-5">
-            <div class="overflow-hidden rounded-[32px] border-4 border-[#FCF9F3] bg-[#EBE2D2] shadow-xl">
-              <img
-                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
-                alt="Preparo artesanal de pães sem glúten na cozinha da Casa Grão"
-                loading="lazy"
-                class="aspect-[4/5] w-full object-cover"
-              />
+      <!-- Onde Encontrar: Real 8 Partner Markets Directory -->
+      <section id="onde-encontrar" class="border-y border-[#2C3E2F]/10 bg-[#E3EFE2]/75 py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <p class="text-[11px] font-bold tracking-[0.2em] text-[#5D7F61] uppercase">
+                Guia de Prateleiras · São Paulo
+              </p>
+              <h2 class="cg-serif mt-2.5 text-4xl leading-[1.04] font-semibold text-[#2C3E2F] sm:text-5xl">
+                Onde encontrar a Casa Grão perto de você.
+              </h2>
+            </div>
+            <div class="lg:col-span-5 lg:text-right">
+              <p class="text-sm leading-relaxed text-[#5B665A]">
+                Estamos presentes em mercados gourmet, supermercados e empórios especializados em São Paulo.
+                Passe na loja mais próxima ou fale com a gente no WhatsApp.
+              </p>
             </div>
           </div>
 
-          <div class="lg:col-span-7">
-            <p class="text-xs font-bold tracking-[0.18em] text-[#6E9072] uppercase">
-              Nossa Cozinha em São Paulo
-            </p>
-            <h2 class="cg-serif mt-3 text-4xl leading-[1.08] font-semibold text-[#2C3E2F] sm:text-5xl">
-              Cuidado real com quem tem restrição alimentar, sem abrir mão do prazer à mesa.
-            </h2>
-            <p class="mt-5 text-base leading-relaxed text-[#5B665A]">
-              A Casa Grão nasceu em São Paulo com um propósito simples: provar que um pão artesanal ou uma pizza
-              sem glúten e sem lactose podem ser tão gostosos quanto a receita tradicional. Cada fornada respeita o tempo
-              dos ingredientes e garante segurança de ponta a ponta.
-            </p>
-
-            <div class="mt-9 space-y-4">
-              {pillars.map((pillar) => (
-                <div class="cg-reveal flex gap-4 rounded-2xl border border-[#2C3E2F]/8 bg-[#FCF9F3] p-5">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#CBE0CC] text-xs font-bold text-[#2C3E2F]">
-                    {pillar.number}
-                  </span>
-                  <div>
-                    <h3 class="cg-serif text-xl font-semibold text-[#2C3E2F]">{pillar.title}</h3>
-                    <p class="mt-1 text-sm leading-relaxed text-[#5B665A]">{pillar.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Onde Encontrar -->
-      <section id="onde-encontrar" class="py-20 sm:py-28">
-        <div class="mx-auto max-w-7xl px-5 sm:px-8">
-          <div class="mx-auto max-w-2xl text-center">
-            <p class="text-xs font-bold tracking-[0.18em] text-[#6E9072] uppercase">
-              Pontos de Venda · São Paulo
-            </p>
-            <h2 class="cg-serif mt-3 text-4xl leading-[1.08] font-semibold text-[#2C3E2F] sm:text-5xl">
-              Onde encontrar a Casa Grão
-            </h2>
-            <p class="mt-4 text-base text-[#5B665A]">
-              Nossos produtos já estão disponíveis em mercados referência de São Paulo, além do atendimento direto via WhatsApp.
-            </p>
-          </div>
-
-          <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <!-- 8 Partner Stores Grid -->
+          <div class="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {markets.map((market) => (
-              <div
-                class={`cg-reveal flex flex-col justify-between rounded-[28px] border p-7 ${
-                  market.featured
-                    ? 'border-[#6E9072]/30 bg-[#FCF9F3] shadow-sm'
-                    : 'border-dashed border-[#6E9072]/40 bg-[#E3EFE2]/55'
-                }`}
-              >
+              <div class="cg-reveal group flex flex-col justify-between rounded-2xl border border-[#2C3E2F]/10 bg-[#FCF9F3] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6E9072] hover:shadow-md">
                 <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#CBE0CC] px-3 py-1 text-[10px] font-bold tracking-wider text-[#2C3E2F] uppercase">
-                      <span class="h-1.5 w-1.5 rounded-full bg-[#2C3E2F]"></span>
-                      {market.status}
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-bold text-[#6E9072]">{market.number}</span>
+                    <span class="rounded-full bg-[#E3EFE2] px-2.5 py-0.5 text-[10px] font-semibold text-[#2C3E2F]">
+                      {market.area}
                     </span>
                   </div>
-                  <h3 class="cg-serif mt-5 text-3xl font-semibold text-[#2C3E2F]">{market.name}</h3>
-                  <p class="mt-1 text-xs font-semibold tracking-wide text-[#6E9072] uppercase">{market.region}</p>
-                  <p class="mt-4 text-sm leading-relaxed text-[#5B665A]">{market.detail}</p>
+                  <h3 class="cg-serif mt-4 text-2xl leading-tight font-semibold text-[#2C3E2F]">
+                    {market.name}
+                  </h3>
+                  <p class="mt-1 text-xs font-medium text-[#5B665A]">{market.type}</p>
                 </div>
 
                 <a
-                  href={waUrl(`Olá! Quero saber quais produtos da Casa Grão encontro em ${market.name}.`)}
+                  href={waUrl(`Olá! Quais produtos da Casa Grão encontro em ${market.name}?`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="mt-7 inline-flex items-center gap-2 text-xs font-bold text-[#2C3E2F] transition-colors hover:text-[#5D7F61]"
+                  class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#5D7F61] transition-colors group-hover:text-[#2C3E2F]"
                 >
-                  <span>Consultar disponibilidade no WhatsApp</span>
+                  <span>Consultar disponibilidade</span>
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
             ))}
           </div>
+
+          <!-- Wholesale strip -->
+          <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[#6E9072]/60 bg-[#FCF9F3]/85 p-5 sm:flex-row sm:items-center sm:px-7">
+            <div>
+              <p class="text-xs font-bold tracking-[0.14em] text-[#5D7F61] uppercase">Tem um empório, mercado ou cafeteria?</p>
+              <p class="cg-serif mt-1 text-2xl font-semibold text-[#2C3E2F]">
+                Leve a linha artesanal Casa Grão para a sua prateleira.
+              </p>
+            </div>
+            <a
+              href={b2bWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2C3E2F] px-6 py-3 text-xs font-bold text-[#F6F1E7] transition-colors hover:bg-[#3A523E]"
+            >
+              <span>Falar sobre atacado</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Dual CTA: Encomendas + Atacado B2B -->
-      <section id="atacado" class="pb-24">
-        <div class="mx-auto max-w-7xl px-5 sm:px-8">
-          <div class="overflow-hidden rounded-[36px] bg-[#2C3E2F] px-7 py-14 text-[#F6F1E7] sm:px-14 sm:py-16">
-            <div class="grid items-center gap-10 lg:grid-cols-12">
-              <div class="lg:col-span-7">
-                <span class="inline-flex items-center rounded-full bg-[#CBE0CC]/20 px-4 py-1.5 text-[11px] font-bold tracking-[0.16em] text-[#CBE0CC] uppercase">
-                  Atendimento Direto · São Paulo
-                </span>
-                <h2 class="cg-serif mt-5 text-4xl leading-[1.08] font-semibold sm:text-5xl">
-                  Peça para a sua casa ou leve a Casa Grão para o seu mercado.
-                </h2>
-                <p class="mt-4 max-w-xl text-base leading-relaxed text-[#F6F1E7]/80">
-                  Fale direto com a nossa equipe pelo WhatsApp para receber o cardápio da semana, consultar encomendas
-                  ou solicitar nossa tabela de atacado para empórios, supermercados e cafeterias.
-                </p>
+      <!-- Editorial Brand Manifesto ("Nossa Cozinha") -->
+      <section id="manifesto" class="py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8">
+          <div class="grid items-center gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <div class="relative rounded-[32px] bg-[#EBE2D2] p-3 sm:p-4">
+                <div class="overflow-hidden rounded-[24px]">
+                  <img
+                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80"
+                    alt="Produção artesanal de pães sem glúten na cozinha Casa Grão"
+                    loading="lazy"
+                    class="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <div class="mt-3 rounded-2xl bg-[#FCF9F3] p-4">
+                  <p class="cg-serif text-lg italic text-[#2C3E2F]">
+                    "Sem farinha de trigo, sem lactose, sem abrir mão do aroma de pão saindo do forno."
+                  </p>
+                </div>
               </div>
+            </div>
 
-              <div class="flex flex-col gap-3.5 lg:col-span-5">
-                <a
-                  href={mainWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-center justify-between rounded-2xl bg-[#CBE0CC] px-6 py-5 text-[#2C3E2F] transition-all hover:-translate-y-0.5 hover:bg-[#DCEAD9]"
-                >
-                  <div>
-                    <p class="text-[11px] font-bold tracking-[0.14em] uppercase opacity-75">Cliente Final</p>
-                    <p class="cg-serif mt-0.5 text-2xl font-semibold">Pedir pelo WhatsApp</p>
-                  </div>
-                  <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#2C3E2F] text-[#F6F1E7]" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+            <div class="lg:col-span-7">
+              <p class="text-[11px] font-bold tracking-[0.2em] text-[#6E9072] uppercase">
+                Nossa Cozinha em São Paulo
+              </p>
+              <h2 class="cg-serif mt-3 text-4xl leading-[1.06] font-semibold text-[#2C3E2F] sm:text-5xl">
+                Feito com rigor para quem precisa, e com sabor para quem escolhe.
+              </h2>
 
-                <a
-                  href={b2bWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-center justify-between rounded-2xl border border-[#CBE0CC]/30 bg-[#F6F1E7]/8 px-6 py-5 text-[#F6F1E7] transition-all hover:border-[#CBE0CC] hover:bg-[#F6F1E7]/14"
-                >
-                  <div>
-                    <p class="text-[11px] font-bold tracking-[0.14em] text-[#CBE0CC] uppercase">Mercados &amp; Empórios</p>
-                    <p class="cg-serif mt-0.5 text-2xl font-semibold">Quero revender Casa Grão</p>
+              <div class="mt-8 divide-y divide-[#2C3E2F]/12 border-y border-[#2C3E2F]/12">
+                <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-xs font-bold text-[#6E9072]">01</span>
+                  <div class="mt-1 sm:mt-0">
+                    <h3 class="cg-serif text-2xl font-semibold text-[#2C3E2F]">Cozinha 100% dedicada sem glúten</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-[#5B665A]">
+                      Todo o preparo acontece em ambiente pensado exclusivamente para receitas sem glúten e sem lactose, trazendo tranquilidade real para celíacos e intolerantes.
+                    </p>
                   </div>
-                  <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBE0CC]/40 text-[#CBE0CC]" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+                </div>
+
+                <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-xs font-bold text-[#6E9072]">02</span>
+                  <div class="mt-1 sm:mt-0">
+                    <h3 class="cg-serif text-2xl font-semibold text-[#2C3E2F]">Grãos, sementes e ingredientes reais</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-[#5B665A]">
+                      Selecionamos farinhas nobres, azeite extravirgem e ervas frescas em receitas autorais, com diversas opções 100% veganas.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-xs font-bold text-[#6E9072]">03</span>
+                  <div class="mt-1 sm:mt-0">
+                    <h3 class="cg-serif text-2xl font-semibold text-[#2C3E2F]">Aprovado pelas melhores prateleiras de SP</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-[#5B665A]">
+                      Estar na Casa Santa Luzia, Master, Veg Sim e outros empórios referência confirma nosso padrão de frescor, sabor e entrega constante.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactile Dual WhatsApp Contact Card -->
+      <section id="contato" class="pb-20 sm:pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-8">
+          <div class="rounded-[32px] bg-[#2C3E2F] p-6 text-[#F6F1E7] sm:rounded-[40px] sm:p-12 lg:p-14">
+            <div class="rounded-[24px] border border-dashed border-[#CBE0CC]/35 p-6 sm:p-10">
+              <div class="grid items-center gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-7">
+                  <p class="text-[11px] font-bold tracking-[0.2em] text-[#CBE0CC] uppercase">
+                    Atendimento via WhatsApp · São Paulo
+                  </p>
+                  <h2 class="cg-serif mt-3 text-3xl leading-[1.06] font-semibold sm:text-5xl">
+                    Quer fazer um pedido ou levar a Casa Grão para o seu empório?
+                  </h2>
+                  <p class="mt-4 max-w-xl text-sm leading-relaxed text-[#F6F1E7]/80 sm:text-base">
+                    Escolha abaixo como prefere falar com a nossa equipe. Respondemos rápido com o cardápio atualizado ou com as condições para revenda.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-3.5 lg:col-span-5">
+                  <a
+                    href={mainWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-4 rounded-2xl bg-[#CBE0CC] px-5 py-4 text-[#2C3E2F] transition-all hover:-translate-y-0.5 hover:bg-[#DCEAD9] sm:px-6 sm:py-5"
+                  >
+                    <div>
+                      <p class="text-[10px] font-bold tracking-[0.16em] uppercase opacity-75">Para sua mesa</p>
+                      <p class="cg-serif mt-0.5 text-2xl font-semibold">Pedir pelo WhatsApp</p>
+                    </div>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2C3E2F] text-[#F6F1E7]" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+
+                  <a
+                    href={b2bWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-4 rounded-2xl border border-[#CBE0CC]/35 bg-[#F6F1E7]/8 px-5 py-4 text-[#F6F1E7] transition-all hover:border-[#CBE0CC] hover:bg-[#F6F1E7]/14 sm:px-6 sm:py-5"
+                  >
+                    <div>
+                      <p class="text-[10px] font-bold tracking-[0.16em] text-[#CBE0CC] uppercase">Para sua prateleira</p>
+                      <p class="cg-serif mt-0.5 text-2xl font-semibold">Atacado &amp; Empórios</p>
+                    </div>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#CBE0CC]/45 text-[#CBE0CC]" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -576,15 +629,15 @@ const pillars = [
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-[#2C3E2F]/10 bg-[#EBE2D2]/55 py-12">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-5 sm:flex-row sm:px-8">
+    <footer class="border-t border-[#2C3E2F]/10 bg-[#EBE2D2]/60 py-10">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-8">
         <CasaGraoLogo variant="horizontal" tone="dark" />
 
         <div class="text-center text-xs text-[#5B665A] sm:text-right">
           <p class="font-semibold text-[#2C3E2F]">Casa Grão · São Paulo, SP</p>
-          <p class="mt-1">Padaria &amp; Pizzaria Artesanal · 100% Sem Glúten · Sem Lactose · Opções Veganas</p>
+          <p class="mt-1">100% Sem Glúten · Zero Lactose · Opções Veganas</p>
           <p class="mt-2 text-[11px] opacity-80">
-            Protótipo visual criado por{' '}
+            Protótipo criado por{' '}
             <a href="https://agencia-sclm.pages.dev" target="_blank" rel="noopener noreferrer" class="underline decoration-[#6E9072] underline-offset-2 hover:text-[#2C3E2F]">
               Agência SCLM
             </a>
@@ -599,15 +652,21 @@ const pillars = [
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com a Casa Grão no WhatsApp"
-      class="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#2C3E2F] px-5 py-3.5 text-sm font-semibold text-[#F6F1E7] shadow-xl shadow-[#2C3E2F]/25 ring-2 ring-[#CBE0CC] transition-transform hover:scale-105"
+      class="fixed right-4 bottom-4 z-50 inline-flex items-center gap-2 rounded-full bg-[#2C3E2F] px-4 py-3 text-xs font-semibold text-[#F6F1E7] shadow-xl shadow-[#2C3E2F]/25 ring-2 ring-[#CBE0CC] transition-transform hover:scale-105 sm:right-5 sm:bottom-5 sm:px-5 sm:py-3.5 sm:text-sm"
     >
       <svg class="h-5 w-5 text-[#CBE0CC]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.96.57 3.85 1.65 5.47L2 22l4.66-1.59A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2Zm5.82 14.12c-.24.69-1.43 1.32-1.99 1.4-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.17 1.41Z" />
       </svg>
-      <span class="hidden sm:inline">WhatsApp</span>
+      <span>WhatsApp</span>
     </a>
 
     <style>
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
       .cg-body {
         background-color: #f6f1e7;
         color: #2c3e2f;
@@ -618,20 +677,52 @@ const pillars = [
         font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       }
 
+      .cg-spin {
+        animation: cgSpin 24s linear infinite;
+      }
+
+      @keyframes cgSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .cg-marquee {
+        animation: cgMarquee 28s linear infinite;
+      }
+
+      @keyframes cgMarquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cg-spin,
+        .cg-marquee {
+          animation: none;
+        }
+      }
+
       .cg-reveal {
         opacity: 1;
         transform: translateY(0);
-        transition: opacity 0.55s ease, transform 0.55s ease;
+        transition: opacity 0.5s ease, transform 0.5s ease;
       }
 
       .cg-reveal.cg-hidden {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
       }
     </style>
 
     <script>
-      // Mobile menu toggle
       const menuBtn = document.getElementById('cg-menu-btn');
       const mobileMenu = document.getElementById('cg-mobile-menu');
       if (menuBtn && mobileMenu) {
@@ -649,7 +740,6 @@ const pillars = [
         });
       }
 
-      // Product category filtering
       const filterGroup = document.getElementById('cg-filters');
       if (filterGroup) {
         const buttons = filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]');
@@ -672,7 +762,6 @@ const pillars = [
         });
       }
 
-      // Subtle IntersectionObserver reveal
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const items = document.querySelectorAll<HTMLElement>('.cg-reveal');
         const observer = new IntersectionObserver(
@@ -684,7 +773,7 @@ const pillars = [
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.1 }
         );
 
         items.forEach((el) => {
