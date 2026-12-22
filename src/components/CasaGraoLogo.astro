@@ -1,0 +1,86 @@
+---
+interface Props {
+  variant?: 'horizontal' | 'stacked' | 'mark';
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { variant = 'horizontal', tone = 'dark', class: className = '' } = Astro.props;
+
+const isLight = tone === 'light';
+const primaryColor = isLight ? '#F6F1E7' : '#2C3E2F';
+const sageColor = isLight ? '#CBE0CC' : '#6E9072';
+const archFill = isLight ? 'rgba(203, 224, 204, 0.16)' : '#DCEAD9';
+const archStroke = isLight ? 'rgba(203, 224, 204, 0.45)' : 'rgba(110, 144, 114, 0.55)';
+const crustColor = isLight ? '#DFC19B' : '#C59B6D';
+---
+
+{variant === 'mark' ? (
+  <svg
+    viewBox="0 0 80 80"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class={className || 'h-11 w-11'}
+    aria-hidden="true"
+  >
+    <path d="M40 2C19.013 2 2 19.013 2 40V72C2 75.314 4.686 78 8 78H72C75.314 78 78 75.314 78 72V40C78 19.013 60.987 2 40 2Z" fill={archFill} />
+    <path d="M40 6C21.222 6 6 21.222 6 40V70C6 72.209 7.791 74 10 74H70C72.209 74 74 72.209 74 70V40C74 21.222 58.778 6 40 6Z" stroke={archStroke} stroke-width="1.35" />
+    <path d="M40 64V21" stroke={primaryColor} stroke-width="1.8" stroke-linecap="round" />
+    <path d="M40 14C36.8 18.2 36.8 23.4 40 27C43.2 23.4 43.2 18.2 40 14Z" fill={sageColor} />
+    <path d="M39.5 34C32.5 32.8 27.5 27.8 27.2 21.8C33.2 22.1 38.2 27.1 39.5 34Z" fill={primaryColor} />
+    <path d="M40.5 34C47.5 32.8 52.5 27.8 52.8 21.8C46.8 22.1 41.8 27.1 40.5 34Z" fill={primaryColor} />
+    <path d="M39.5 45.5C31.5 44.2 25.8 38.5 25.5 31.8C32.2 32.1 37.9 37.8 39.5 45.5Z" fill={sageColor} />
+    <path d="M40.5 45.5C48.5 44.2 54.2 38.5 54.5 31.8C47.8 32.1 42.1 37.8 40.5 45.5Z" fill={sageColor} />
+    <path d="M39.5 57.5C32 56.5 26.8 51.4 26.5 45.2C32.7 45.5 38 50.8 39.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+    <path d="M40.5 57.5C48 56.5 53.2 51.4 53.5 45.2C47.3 45.5 42 50.8 40.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+    <path d="M24 64H56" stroke={crustColor} stroke-width="1.5" stroke-linecap="round" />
+  </svg>
+) : variant === 'stacked' ? (
+  <span class={`inline-flex flex-col items-center gap-2.5 ${className}`}>
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" aria-hidden="true">
+      <path d="M40 2C19.013 2 2 19.013 2 40V72C2 75.314 4.686 78 8 78H72C75.314 78 78 75.314 78 72V40C78 19.013 60.987 2 40 2Z" fill={archFill} />
+      <path d="M40 6C21.222 6 6 21.222 6 40V70C6 72.209 7.791 74 10 74H70C72.209 74 74 72.209 74 70V40C74 21.222 58.778 6 40 6Z" stroke={archStroke} stroke-width="1.35" />
+      <path d="M40 64V21" stroke={primaryColor} stroke-width="1.8" stroke-linecap="round" />
+      <path d="M40 14C36.8 18.2 36.8 23.4 40 27C43.2 23.4 43.2 18.2 40 14Z" fill={sageColor} />
+      <path d="M39.5 34C32.5 32.8 27.5 27.8 27.2 21.8C33.2 22.1 38.2 27.1 39.5 34Z" fill={primaryColor} />
+      <path d="M40.5 34C47.5 32.8 52.5 27.8 52.8 21.8C46.8 22.1 41.8 27.1 40.5 34Z" fill={primaryColor} />
+      <path d="M39.5 45.5C31.5 44.2 25.8 38.5 25.5 31.8C32.2 32.1 37.9 37.8 39.5 45.5Z" fill={sageColor} />
+      <path d="M40.5 45.5C48.5 44.2 54.2 38.5 54.5 31.8C47.8 32.1 42.1 37.8 40.5 45.5Z" fill={sageColor} />
+      <path d="M39.5 57.5C32 56.5 26.8 51.4 26.5 45.2C32.7 45.5 38 50.8 39.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+      <path d="M40.5 57.5C48 56.5 53.2 51.4 53.5 45.2C47.3 45.5 42 50.8 40.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+      <path d="M24 64H56" stroke={crustColor} stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <span class="flex flex-col items-center leading-none">
+      <span class="cg-serif text-2xl font-semibold tracking-tight" style={`color: ${primaryColor};`}>
+        Casa Grão
+      </span>
+      <span class="mt-1 text-[9px] font-bold tracking-[0.22em] uppercase" style={`color: ${sageColor};`}>
+        Sem Glúten · Sem Lactose
+      </span>
+    </span>
+  </span>
+) : (
+  <span class={`inline-flex items-center gap-3 ${className}`}>
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-11 w-11 shrink-0" aria-hidden="true">
+      <path d="M40 2C19.013 2 2 19.013 2 40V72C2 75.314 4.686 78 8 78H72C75.314 78 78 75.314 78 72V40C78 19.013 60.987 2 40 2Z" fill={archFill} />
+      <path d="M40 6C21.222 6 6 21.222 6 40V70C6 72.209 7.791 74 10 74H70C72.209 74 74 72.209 74 70V40C74 21.222 58.778 6 40 6Z" stroke={archStroke} stroke-width="1.35" />
+      <path d="M40 64V21" stroke={primaryColor} stroke-width="1.8" stroke-linecap="round" />
+      <path d="M40 14C36.8 18.2 36.8 23.4 40 27C43.2 23.4 43.2 18.2 40 14Z" fill={sageColor} />
+      <path d="M39.5 34C32.5 32.8 27.5 27.8 27.2 21.8C33.2 22.1 38.2 27.1 39.5 34Z" fill={primaryColor} />
+      <path d="M40.5 34C47.5 32.8 52.5 27.8 52.8 21.8C46.8 22.1 41.8 27.1 40.5 34Z" fill={primaryColor} />
+      <path d="M39.5 45.5C31.5 44.2 25.8 38.5 25.5 31.8C32.2 32.1 37.9 37.8 39.5 45.5Z" fill={sageColor} />
+      <path d="M40.5 45.5C48.5 44.2 54.2 38.5 54.5 31.8C47.8 32.1 42.1 37.8 40.5 45.5Z" fill={sageColor} />
+      <path d="M39.5 57.5C32 56.5 26.8 51.4 26.5 45.2C32.7 45.5 38 50.8 39.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+      <path d="M40.5 57.5C48 56.5 53.2 51.4 53.5 45.2C47.3 45.5 42 50.8 40.5 57.5Z" fill={primaryColor} fill-opacity="0.85" />
+      <path d="M24 64H56" stroke={crustColor} stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <span class="flex flex-col leading-none">
+      <span class="cg-serif text-[1.65rem] font-semibold tracking-tight" style={`color: ${primaryColor};`}>
+        Casa Grão
+      </span>
+      <span class="mt-0.5 text-[9px] font-bold tracking-[0.2em] uppercase" style={`color: ${sageColor};`}>
+        Sem Glúten · Sem Lactose
+      </span>
+    </span>
+  </span>
+)}
