@@ -11,6 +11,7 @@ Site oficial e protótipo da **Casa Grão** (São Paulo, SP), desenvolvido pela 
 - **Marca:** Casa Grão
 - **Localização:** São Paulo, SP (Brasil)
 - **Segmento:** Padaria e pizzaria artesanal — pães, pizzas, focaccias, bolos e confeitaria **100% sem glúten**, **sem lactose** e com **opções veganas**.
+- **Formato de venda atual:** Todos os produtos são vendidos **congelados** (congelamento artesanal, prontos para finalizar no forno, airfryer ou torradeira em casa; não prometer pão entregue quente/assado na hora).
 - **Objetivos do site:**
   1. Dar visibilidade profissional e identidade marcante para a marca.
   2. Mostrar credibilidade com os pontos de venda/empórios onde a Casa Grão já está presente em São Paulo.
