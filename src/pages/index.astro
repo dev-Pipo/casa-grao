@@ -22,27 +22,27 @@ const b2bWaHref = waUrl(
 const occasions = [
   {
     number: '01',
-    eyebrow: 'Café & Mesa',
-    title: 'Pães Artesanais',
-    subtitle: 'Casca dourada, miolo macio e grãos integrais para o dia a dia.',
-    filter: 'paes',
-    image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    number: '02',
-    eyebrow: 'Forno em 10 min',
-    title: 'Pizzas Leves',
-    subtitle: 'Massa crocante sem glúten, molho italiano e opções veganas.',
+    eyebrow: 'Abóbora Cabotiá & Cúrcuma',
+    title: 'Pizzas Funcionais',
+    subtitle: 'Massa maturada por 24h a frio com psyllium, quinoa e baixo índice glicêmico.',
     filter: 'pizzas',
     image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
   },
   {
-    number: '03',
-    eyebrow: 'Lanche & Afeto',
-    title: 'Focaccias & Bolos',
-    subtitle: 'Azeite extravirgem, alecrim fresco e cacau 70% zero lactose.',
+    number: '02',
+    eyebrow: 'Batata-Doce & Grão-de-Bico',
+    title: 'Focaccias Puglieses',
+    subtitle: 'Tradição italiana alveolada, rica em fibras e proteínas, perfumada com ervas.',
     filter: 'focaccias',
     image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    number: '03',
+    eyebrow: 'Zero Lactose & Caseína',
+    title: 'Linha 100% Vegana',
+    subtitle: 'Queijos vegetais artesanais e receitas inclusivas próprias para intolerantes e APLV.',
+    filter: 'vegano',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
   },
 ];
 
@@ -167,14 +167,14 @@ const serializedProducts = JSON.stringify(
               </p>
 
               <h1 class="cg-serif mt-5 text-[clamp(2.9rem,8.2vw,6.1rem)] leading-[0.94] font-semibold tracking-[-0.025em] text-[#F6F1E7]">
-                Sabor de pão fresco,
-                <span class="italic font-normal text-[#CBE0CC]">pizza artesanal</span>
+                Sabor artesanal,
+                <span class="italic font-normal text-[#CBE0CC]">leveza funcional</span>
                 e nenhum glúten.
               </h1>
 
               <p class="mt-5 max-w-xl text-sm leading-relaxed text-[#F6F1E7]/85 sm:text-base">
-                Nossa linha artesanal congelada conserva todo o sabor e a textura de padaria para você finalizar em minutos em casa.
-                Receitas 100% sem glúten, zero lactose e com opções veganas, direto da nossa cozinha em São Paulo para a sua mesa ou prateleira.
+                Pizzas e focaccias congeladas preparadas com fermentação natural a frio por 24 horas, bases funcionais exclusivas e zero conservantes.
+                100% sem glúten, zero lactose e caseína, embaladas a vácuo para finalizar em minutos no seu forno.
               </p>
 
               <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -208,7 +208,7 @@ const serializedProducts = JSON.stringify(
                 class="group relative flex h-40 w-40 -rotate-6 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[#FCF9F3] bg-[#CBE0CC] p-4 text-center text-[#2C3E2F] shadow-2xl transition-transform duration-300 hover:rotate-0 hover:scale-105"
               >
                 <span class="text-[9px] font-bold tracking-[0.2em] uppercase">Do freezer ao forno</span>
-                <span class="cg-serif mt-1 text-3xl leading-none font-semibold">8 itens</span>
+                <span class="cg-serif mt-1 text-3xl leading-none font-semibold">{products.length} itens</span>
                 <span class="mt-1.5 text-[10px] font-bold tracking-[0.12em] uppercase underline decoration-[#2C3E2F]/40 underline-offset-4">
                   Ver vitrine ↓
                 </span>
@@ -408,13 +408,13 @@ const serializedProducts = JSON.stringify(
           <div class="mt-10 grid items-center gap-6 rounded-[28px] border border-[#2C3E2F]/16 bg-[#FCF9F3] p-6 sm:p-8 lg:grid-cols-12">
             <div class="lg:col-span-8">
               <p class="text-[10px] font-bold tracking-[0.18em] text-[#5D7F61] uppercase">
-                Catálogo completo · Mercados, Empórios &amp; Encomendas
+                Catálogo completo · Também temos pães brioche e biscoitos recheados
               </p>
               <p class="cg-serif mt-1.5 text-2xl leading-tight font-semibold text-[#2C3E2F] sm:text-3xl">
-                Quer receber a lista completa de sabores, formatos e condições no WhatsApp?
+                Quer receber a linha completa, incluindo pães brioche fatiados e biscoitos recheados?
               </p>
               <p class="mt-1.5 text-xs text-[#5B665A]">
-                Fotos e descrições ilustrativas de protótipo. Em breve com as imagens oficiais da Casa Grão.
+                Fotos ilustrativas enquanto finalizamos o ensaio oficial. Todas as receitas são 100% sem glúten, zero lactose e congeladas.
               </p>
             </div>
             <div class="flex lg:col-span-4 lg:justify-end">
@@ -463,9 +463,9 @@ const serializedProducts = JSON.stringify(
               <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
                 <span class="font-mono text-xs font-bold text-[#C59B6D]">01</span>
                 <div class="mt-1 sm:mt-0">
-                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Cozinha 100% dedicada sem glúten</h3>
+                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Fermentação natural a frio por 24h</h3>
                   <p class="mt-1 text-sm leading-relaxed text-[#F6F1E7]/78">
-                    Ambiente exclusivo sem farinha de trigo e sem lactose, trazendo segurança real para celíacos e intolerantes.
+                    Massas maturadas a frio para textura alveolada, leveza superior e fácil digestão, sem conservantes químicos e sem contaminação cruzada.
                   </p>
                 </div>
               </div>
@@ -473,9 +473,9 @@ const serializedProducts = JSON.stringify(
               <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
                 <span class="font-mono text-xs font-bold text-[#C59B6D]">02</span>
                 <div class="mt-1 sm:mt-0">
-                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Ingredientes que você reconhece</h3>
+                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Bases funcionais exclusivas</h3>
                   <p class="mt-1 text-sm leading-relaxed text-[#F6F1E7]/78">
-                    Grãos integrais, sementes tostadas, azeite extravirgem, cacau 70% e ervas frescas, sem conservantes artificiais.
+                    Purê de abóbora cabotiá, cúrcuma, psyllium e quinoa nas pizzas; batata-doce in natura e grão-de-bico nas focaccias. Ricas em fibras e de baixo índice glicêmico.
                   </p>
                 </div>
               </div>
@@ -483,9 +483,9 @@ const serializedProducts = JSON.stringify(
               <div class="py-5 sm:flex sm:items-baseline sm:gap-6">
                 <span class="font-mono text-xs font-bold text-[#C59B6D]">03</span>
                 <div class="mt-1 sm:mt-0">
-                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Aprovado nas melhores gôndolas de SP</h3>
+                  <h3 class="cg-serif text-2xl font-semibold text-[#F6F1E7]">Inclusiva, prática e validada em SP</h3>
                   <p class="mt-1 text-sm leading-relaxed text-[#F6F1E7]/78">
-                    Presente na Casa Santa Luzia, Master, Veg Sim e outros empórios referência, com congelamento artesanal que preserva frescor, textura e praticidade.
+                    100% sem glúten, zero lactose e caseína (apropriada para intolerantes e APLV), embalada a vácuo com 90 dias de validade no freezer e presente em 8 empórios de SP.
                   </p>
                 </div>
               </div>
